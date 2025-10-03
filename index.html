@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Teacher's Day Card</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: linear-gradient(135deg, #f8cdda, #1d2b64);
+      margin: 0;
+      overflow: hidden;
+    }
+    .screen, .envelope-screen, .letter-screen, .gallery-screen, .final-screen {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .active { display: flex; }
+    h1 {
+      font-size: 3rem;
+      color: #fff;
+      margin-bottom: 20px;
+    }
+    button {
+      padding: 10px 22px;
+      background: #ff6f91;
+      border: none;
+      color: white;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 1rem;
+      margin-top: 20px;
+      transition: 0.3s;
+    }
+    button:hover { background: #ff3b6b; }
+
+    .envelope {
+      position: relative;
+      width: 260px;
+      height: 180px;
+      background: #ffb6c1;
+      border: 3px solid #cc3366;
+      cursor: pointer;
+      overflow: hidden;
+      border-radius: 6px;
+    }
+    .envelope .flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 130px solid transparent;
+      border-right: 130px solid transparent;
+      border-top: 90px solid #ff6f91;
+    }
+
+    .letter {
+      background: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+      max-width: 450px;
+      font-size: 1.2rem;
+      animation: fadeIn 1s ease forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .gallery {
+      display: flex;
+      gap: 40px;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: flex-start;
+      animation: fadeIn 1s ease forwards;
+    }
+    .gallery-item {
+      width: 250px;
+      text-align: center;
+      opacity: 0;
+      transform: translateX(-100%);
+      animation: slideIn 1s forwards;
+    }
+    .gallery-item:nth-child(2) {
+      animation-delay: 0.3s;
+      transform: translateX(100%);
+    }
+    .gallery-item img {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+      margin-bottom: 10px;
+    }
+    .gallery-item p {
+      background: #fff;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 1rem;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+    }
+    @keyframes slideIn {
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    .final-message img {
+      width: 280px;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+      margin-bottom: 15px;
+    }
+    .final-message p {
+      background: #fff;
+      padding: 15px;
+      border-radius: 10px;
+      font-size: 1.2rem;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.25);
+    }
+
+    canvas { position: fixed; top: 0; left: 0; pointer-events: none; }
+  </style>
+</head>
+<body>
+  <div class="screen active" id="startScreen">
+    <h1>HAPPY TEACHER'S DAY!</h1>
+    <button onclick="showEnvelope()">Enter</button>
+  </div>
+
+  <div class="envelope-screen" id="envelopeScreen">
+    <div class="envelope" onclick="openLetter()">
+      <div class="flap"></div>
+    </div>
+    <p style="color:white; margin-top:20px; font-size:1.2rem;">Click the envelope to open your letter 💌</p>
+  </div>
+
+  <div class="letter-screen" id="letterScreen">
+    <div class="letter">
+      <p>Hi Fegi, happy teacher's day! 🎉<br><br>
+      Thank you for being an inspiration and a guiding light. Your dedication and kindness make a difference every single day.<br><br>
+      Wishing you endless joy and success! 💖</p>
+      <button onclick="showGallery()">See more...</button>
+    </div>
+  </div>
+
+  <div class="gallery-screen" id="galleryScreen">
+    <div class="gallery">
+      <div class="gallery-item">
+        <img src="fg1.jpeg" alt="Picture 1">
+        <p>Fegi, thank you for always guiding me with patience and care. And thank you dahil ikaw ang isa sa mga pinagkakatiwalaan ko and pinaglalabasan ng kung ano ano HSAHSA thank you sa pakikinig ng rants and pagbigay ng mga advices! loveyaa! 🌸</p>
+      </div>
+      <div class="gallery-item">
+        <img src="fg2.jpeg" alt="Picture 2">
+        <p>You inspire me to keep learning and growing every day. Kaya mo yan our future LPT PADAYON! 🌟</p>
+      </div>
+    </div>
+    <button onclick="showFinal()">Next</button>
+  </div>
+
+  <div class="final-screen" id="finalScreen">
+    <div class="final-message">
+      <img src="fg3.jpg" alt="Final Picture">
+      <p>Lapit na din Bday mo 🎂 libre mo na ako ulit hehe! (⁠灬⁠º⁠‿⁠º⁠灬⁠)⁠♡</p>
+    </div>
+  </div>
+
+  <canvas id="confetti"></canvas>
+
+  <script>
+    function showEnvelope() {
+      document.getElementById('startScreen').classList.remove('active');
+      document.getElementById('envelopeScreen').classList.add('active');
+    }
+
+    function openLetter() {
+      document.getElementById('envelopeScreen').classList.remove('active');
+      document.getElementById('letterScreen').classList.add('active');
+      startConfetti();
+    }
+
+    function showGallery() {
+      document.getElementById('letterScreen').classList.remove('active');
+      document.getElementById('galleryScreen').classList.add('active');
+    }
+
+    function showFinal() {
+      document.getElementById('galleryScreen').classList.remove('active');
+      document.getElementById('finalScreen').classList.add('active');
+    }
+
+    const confettiCanvas = document.getElementById('confetti');
+    const ctx = confettiCanvas.getContext('2d');
+    confettiCanvas.width = window.innerWidth;
+    confettiCanvas.height = window.innerHeight;
+
+    const confettiPieces = [];
+    const colors = ['#ff6f91','#ffd700','#00c2ff','#8cff66','#ff66c4'];
+
+    function ConfettiPiece() {
+      this.x = Math.random() * confettiCanvas.width;
+      this.y = Math.random() * confettiCanvas.height - confettiCanvas.height;
+      this.size = Math.random() * 8 + 2;
+      this.color = colors[Math.floor(Math.random() * colors.length)];
+      this.speed = Math.random() * 3 + 2;
+    }
+
+    ConfettiPiece.prototype.update = function() {
+      this.y += this.speed;
+      if (this.y > confettiCanvas.height) {
+        this.y = -10;
+        this.x = Math.random() * confettiCanvas.width;
+      }
+    };
+
+    ConfettiPiece.prototype.draw = function() {
+      ctx.fillStyle = this.color;
+      ctx.fillRect(this.x, this.y, this.size, this.size);
+    };
+
+    function startConfetti() {
+      for (let i = 0; i < 150; i++) confettiPieces.push(new ConfettiPiece());
+      animateConfetti();
+    }
+
+    function animateConfetti() {
+      ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      confettiPieces.forEach(p => { p.update(); p.draw(); });
+      requestAnimationFrame(animateConfetti);
+    }
+
+    window.addEventListener('resize', () => {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    });
+  </script>
+</body>
+</html>
